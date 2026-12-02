@@ -3,9 +3,9 @@
 -- Rode DEPOIS dos outros scripts. Pode ser executado mais de uma vez.
 --
 -- Como funciona:
---  * A restrição nasce DESLIGADA. Gerente e Dentista (Proprietária) ligam em Equipe > Acesso por localização.
---  * Ligada, quem NÃO é Gerente/Dentista só lê e grava dados se o IP da requisição estiver em allowed_ips.
---    Gerente e Dentista entram de qualquer lugar (e conseguem corrigir a lista se o IP da clínica mudar).
+--  * A restrição nasce DESLIGADA. Gerente e Dra. Raquel (Proprietária) ligam em Equipe > Acesso por localização.
+--  * Ligada, quem NÃO é Gerente/Dra. Raquel só lê e grava dados se o IP da requisição estiver em allowed_ips.
+--    Gerente e Dra. Raquel entram de qualquer lugar (e conseguem corrigir a lista se o IP da clínica mudar).
 --  * O IP vem do cabeçalho cf-connecting-ip, que a plataforma do Supabase define em toda requisição.
 --    (x-forwarded-for NÃO é usado: o cliente consegue forjá-lo.)
 --  * Se o IP não puder ser identificado, o acesso é negado (falha fechada).

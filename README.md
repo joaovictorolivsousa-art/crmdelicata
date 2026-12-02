@@ -7,7 +7,7 @@ App web (React + TypeScript + Supabase) com login por perfil:
 | CRC | Início, funil de leads, pacientes, agenda, tarefas |
 | Recepcionista | Início, pacientes, agenda, tarefas |
 | Gerente Operacional | Tudo, com **Dashboard** e tela de Equipe |
-| Dentista (Proprietária) | Tudo, com **Dashboard** e tela de Equipe |
+| Dra. Raquel (Proprietária) | Tudo, com **Dashboard** e tela de Equipe |
 
 As regras de acesso valem no banco (RLS). A tela só esconde o que o banco já bloqueia.
 

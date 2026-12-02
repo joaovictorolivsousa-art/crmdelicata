@@ -56,7 +56,7 @@ export default function App() {
       <Message title="Acesso permitido apenas na clínica">
         <p className="muted">
           Este login só funciona conectado à internet da clínica. Se você está na clínica e vê esta mensagem, avise a
-          Gerente ou a Dentista para conferir o IP liberado.
+          Gerente ou a Dra. Raquel para conferir o IP liberado.
         </p>
         <button className="btn" onClick={signOut}>Sair</button>
       </Message>
@@ -66,7 +66,7 @@ export default function App() {
     return (
       <Message title="Acesso ainda não liberado">
         <p className="muted">
-          Seu login existe, mas ainda não tem um perfil ativo na clínica. Peça à Gerente ou à Dentista para liberar.
+          Seu login existe, mas ainda não tem um perfil ativo na clínica. Peça à Gerente ou à Dra. Raquel para liberar.
         </p>
         <button className="btn" onClick={signOut}>Sair</button>
       </Message>

@@ -1,6 +1,6 @@
 -- Doutoras da Delicata (pode rodar mais de uma vez; não duplica)
 
--- 1) A Dentista é a Dra. Raquel: o profissional-modelo ("Dentista (Dona)", "Dentista (Proprietária)"...)
+-- 1) A proprietária é a Dra. Raquel: o profissional-modelo (nome antigo começando com "Dentista")
 --    vira ela. Se a Dra. Raquel já existir, consultas e bloqueios passam para ela e o modelo é removido.
 do $$
 declare r uuid; d uuid;

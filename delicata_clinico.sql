@@ -2,7 +2,7 @@
 -- Delicata CRM — Módulo Clínico: Procedimentos, Odontograma, Evolução e Orçamentos
 -- Rode DEPOIS de delicata_crm_supabase.sql e delicata_financeiro.sql.
 -- Acesso: Odontograma/Orçamentos = toda a equipe (leitura); Evolução clínica,
--- catálogo de procedimentos e aprovação de orçamento = Dentista e Gerente.
+-- catálogo de procedimentos e aprovação de orçamento = Dra. Raquel e Gerente.
 -- =====================================================================
 create type public.tooth_status  as enum ('existente', 'planejado', 'realizado');
 create type public.budget_status as enum ('rascunho', 'aprovado', 'recusado');
@@ -82,12 +82,12 @@ create index budget_items_budget on public.budget_items (budget_id);
 create trigger procedures_updated before update on public.procedures for each row execute function public.set_updated_at();
 create trigger budgets_updated    before update on public.budgets    for each row execute function public.set_updated_at();
 
--- Aprovação atômica: marca como aprovado e gera as parcelas no Financeiro (só Dentista/Gerente)
+-- Aprovação atômica: marca como aprovado e gera as parcelas no Financeiro (só Dra. Raquel/Gerente)
 create function public.approve_budget(p_budget_id uuid)
 returns void language plpgsql set search_path = '' as $$
 declare b public.budgets; v_total numeric(12,2); v_parc numeric(12,2); v_nome text; i int;
 begin
-  if not public.is_manager() then raise exception 'Apenas Dentista ou Gerente aprovam orçamentos.' using errcode = '42501'; end if;
+  if not public.is_manager() then raise exception 'Apenas Dra. Raquel ou Gerente aprovam orçamentos.' using errcode = '42501'; end if;
   select * into b from public.budgets where id = p_budget_id for update;
   if not found then raise exception 'Orçamento não encontrado.'; end if;
   if b.status = 'aprovado' then raise exception 'Orçamento já aprovado.'; end if;

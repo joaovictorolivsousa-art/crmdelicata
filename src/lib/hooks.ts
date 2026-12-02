@@ -125,7 +125,7 @@ export function useProfiles() {
   })
 }
 
-/** Lê uma view da dashboard (vw_dash_*). Só Dentista e Gerente recebem linhas. */
+/** Lê uma view da dashboard (vw_dash_*). Só Dra. Raquel e Gerente recebem linhas. */
 export function useDash<T>(view: string) {
   return useQuery({
     queryKey: ['dash', view],
@@ -133,7 +133,7 @@ export function useDash<T>(view: string) {
   })
 }
 
-/** Lançamentos financeiros de um intervalo de datas (só Dentista e Gerente recebem linhas). */
+/** Lançamentos financeiros de um intervalo de datas (só Dra. Raquel e Gerente recebem linhas). */
 export function useFinance(from: string, to: string, enabled = true) {
   return useQuery({
     queryKey: ['finance', from, to],
@@ -191,7 +191,7 @@ export const useMonthDots = (from: string, to: string) =>
     queryFn: () => run<{ data: string; professional_id: string | null; status: string }[]>(supabase.from('appointments').select('data,professional_id,status').gte('data', from).lte('data', to)),
   })
 
-/** Comissões do período (só Dentista e Gerente recebem linhas). A chave começa com "appointments" para atualizar junto com a agenda. */
+/** Comissões do período (só Dra. Raquel e Gerente recebem linhas). A chave começa com "appointments" para atualizar junto com a agenda. */
 export const useCommission = (from: string, to: string, enabled = true) =>
   useQuery({
     queryKey: ['appointments', 'commission', from, to],

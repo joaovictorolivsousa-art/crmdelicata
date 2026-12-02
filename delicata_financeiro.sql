@@ -1,5 +1,5 @@
 -- =====================================================================
--- Delicata CRM — Módulo Financeiro (somente Dentista e Gerente Operacional)
+-- Delicata CRM — Módulo Financeiro (somente Dra. Raquel e Gerente Operacional)
 -- Rode DEPOIS de delicata_crm_supabase.sql. Pode ser rodado uma vez só.
 -- =====================================================================
 create type public.fin_tipo   as enum ('receita', 'despesa');

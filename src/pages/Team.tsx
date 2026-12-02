@@ -171,7 +171,7 @@ function ProfessionalForm({ onClose, onSaved }: { onClose: () => void; onSaved: 
 
 interface AllowedIp { id: string; ip: string; descricao: string | null }
 
-/** Restringe o login de Recepção, CRC etc. à internet da clínica. Gerente e Dentista nunca são bloqueados. */
+/** Restringe o login de Recepção, CRC etc. à internet da clínica. Gerente e Dra. Raquel nunca são bloqueados. */
 function AccessCard() {
   const toast = useToast()
   const qc = useQueryClient()
@@ -202,7 +202,7 @@ function AccessCard() {
     if (!d) return
     if (!d.on) {
       if (!d.myIp) { toast('Não foi possível identificar seu IP. Não ative a restrição agora.'); return }
-      if (d.ips.length === 0 && !window.confirm('Nenhum IP foi liberado ainda: só Gerente e Dentista conseguirão entrar. Ativar mesmo assim?')) return
+      if (d.ips.length === 0 && !window.confirm('Nenhum IP foi liberado ainda: só Gerente e Dra. Raquel conseguirão entrar. Ativar mesmo assim?')) return
     }
     const { error } = await supabase.from('access_settings').update({ restringir_por_ip: !d.on }).eq('id', true)
     if (error) { toast(errMsg(error)); return }
@@ -232,7 +232,7 @@ function AccessCard() {
         <>
           <p className="muted" style={{ margin: 0 }}>
             Com a restrição ativa, Recepção, CRC e demais perfis só acessam dados conectados a um IP liberado abaixo.
-            Gerente e Dentista entram de qualquer lugar. Se a operadora trocar o IP da clínica, a equipe fica bloqueada até
+            Gerente e Dra. Raquel entram de qualquer lugar. Se a operadora trocar o IP da clínica, a equipe fica bloqueada até
             você atualizar a lista; por isso a clínica precisa ter IP fixo.
           </p>
           <div className="li" style={{ padding: '6px 0' }}>

@@ -82,7 +82,7 @@ language sql stable
 set search_path = ''
 as $$ select public.app_role() is not null $$;
 
--- Gerente Operacional e Dentista (Proprietária)
+-- Gerente Operacional e Dra. Raquel (Proprietária)
 create function public.is_manager()
 returns boolean
 language sql stable
@@ -457,7 +457,7 @@ create policy tasks_delete on public.tasks for delete to authenticated
 
 
 -- ---------------------------------------------------------------------
--- 8. Dashboard (Dentista (Proprietária) e Gerente Operacional)
+-- 8. Dashboard (Dra. Raquel (Proprietária) e Gerente Operacional)
 --
 -- Views com security_invoker: respeitam o RLS de quem consulta.
 -- Cada view traz "where public.is_manager()", então CRC e Recepção
@@ -661,11 +661,11 @@ alter publication supabase_realtime add table
 -- insert into public.profiles (id, nome, role) values
 --   ('UUID-DO-USUARIO-CRC',        'CRC',                 'crc'),
 --   ('UUID-DO-USUARIO-GERENTE',    'Gerente Operacional', 'gerente'),
---   ('UUID-DO-USUARIO-PROPRIETARIA',       'Dentista (Proprietária)',     'dona'),
+--   ('UUID-DO-USUARIO-PROPRIETARIA',       'Dra. Raquel (Proprietária)',     'dona'),
 --   ('UUID-DO-USUARIO-RECEPCAO',   'Recepcionista',       'recepcao');
 
 -- Profissional inicial da agenda
-insert into public.professionals (nome, especialidade) values ('Dentista (Proprietária)', 'Clínica geral');
+insert into public.professionals (nome, especialidade) values ('Dra. Raquel', 'Periodontia');
 
 
 -- ---------------------------------------------------------------------

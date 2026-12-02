@@ -22,7 +22,7 @@ alter table public.appointments
   add column if not exists atendimento  text not null default 'ATEND. CLINICO';
 
 -- 2) Quem agendou não pode ser forjado: no INSERT vale sempre o usuário logado;
---    no UPDATE só Dentista/Gerente podem trocar.
+--    no UPDATE só Dra. Raquel/Gerente podem trocar.
 create or replace function public.appointments_guard_agendou()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -38,7 +38,7 @@ drop trigger if exists appointments_guard_agendou on public.appointments;
 create trigger appointments_guard_agendou before insert or update on public.appointments
   for each row execute function public.appointments_guard_agendou();
 
--- 3) Percentuais por usuário (só Dentista e Gerente enxergam e alteram)
+-- 3) Percentuais por usuário (só Dra. Raquel e Gerente enxergam e alteram)
 create table if not exists public.commission_rules (
   profile_id     uuid primary key references public.profiles(id) on delete cascade,
   pct_compareceu numeric(5,2) not null default 0 check (pct_compareceu between 0 and 100),
@@ -73,7 +73,7 @@ drop policy if exists comm_settings_update on public.commission_settings;
 create policy comm_settings_update on public.commission_settings for update to authenticated
   using ((select public.is_manager())) with check ((select public.is_manager()));
 
--- 4) Relatório: uma linha por agendamento do período (só Dentista/Gerente recebem linhas)
+-- 4) Relatório: uma linha por agendamento do período (só Dra. Raquel/Gerente recebem linhas)
 create or replace function public.commission_report(p_from date, p_to date)
 returns table (
   appointment_id      uuid,

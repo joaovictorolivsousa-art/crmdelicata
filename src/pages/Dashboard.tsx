@@ -49,7 +49,7 @@ function Wa({ tel }: { tel: string | null }) {
   )
 }
 
-/** Dashboard de Dentista e Gerente Operacional. Lê as views vw_dash_* do banco. */
+/** Dashboard da Dra. Raquel e do Gerente Operacional. Lê as views vw_dash_* do banco. */
 export default function Dashboard() {
   const me = useMe()
   const t = todayStr()

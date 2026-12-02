@@ -21,7 +21,7 @@ export interface Option<T extends string = string> {
 export const ROLES: { id: Role; label: string; setor: string }[] = [
   { id: 'crc', label: 'CRC', setor: 'Relacionamento com o cliente' },
   { id: 'gerente', label: 'Gerente Operacional', setor: 'Operação da clínica' },
-  { id: 'dona', label: 'Dentista', setor: 'Direção clínica' },
+  { id: 'dona', label: 'Dra. Raquel (Proprietária)', setor: 'Direção clínica' },
   { id: 'recepcao', label: 'Recepcionista', setor: 'Recepção' },
 ]
 export const roleLabel = (r: Role) => ROLES.find((x) => x.id === r)?.label ?? r
