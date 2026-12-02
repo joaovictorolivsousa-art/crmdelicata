@@ -10,6 +10,7 @@ import { fmtDate, todayStr } from '../lib/format'
 import { brl, FORMAS, parseMoney } from '../lib/finance'
 import { useBudgets, useNotes, usePatient, useProcedures, useRefresh, useTeeth } from '../lib/hooks'
 import { isManager } from '../lib/permissions'
+import { printBudget } from '../lib/budgetPrint'
 import {
   BUDGET_LABEL, BUDGET_TONE, CONDICOES, FACES, TOOTH_STATUS, budgetTotal, statusColor,
   type Budget, type Face, type ToothStatus,
@@ -295,24 +296,4 @@ function BudgetForm({ patientId, budget, onClose }: { patientId: string; budget:
       </form>
     </Modal>
   )
-}
-
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
-function printBudget(b: Budget, nome: string) {
-  const w = window.open('', '_blank')
-  if (!w) return
-  const rows = b.items.map((i) => `<tr><td>${esc(i.descricao)}${i.dente ? ` <small>(dente ${esc(i.dente)})</small>` : ''}</td><td class="r">${i.qtd}</td><td class="r">${brl(Number(i.valor))}</td><td class="r">${brl(Number(i.qtd) * Number(i.valor))}</td></tr>`).join('')
-  w.document.write(`<!doctype html><meta charset="utf-8"><title>Orçamento</title><style>
-body{font:14px system-ui,sans-serif;color:#2a1e2b;max-width:760px;margin:32px auto;padding:0 16px}img{height:70px}
-table{width:100%;border-collapse:collapse;margin:16px 0}th,td{padding:8px;border-bottom:1px solid #e6dce1;text-align:left}.r{text-align:right}
-.tot{font-size:18px;text-align:right;margin-top:8px}small{color:#76677a}</style>
-<img src="${location.origin}/logo.png" alt="Delicata Odontologia"><h2>Orçamento</h2>
-<p><b>Paciente:</b> ${esc(nome)}<br><b>Data:</b> ${fmtDate(b.created_at.slice(0, 10))}</p>
-<table><thead><tr><th>Procedimento</th><th class="r">Qtd</th><th class="r">Unit.</th><th class="r">Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
-${Number(b.desconto) > 0 ? `<div class="r">Desconto: − ${brl(Number(b.desconto))}</div>` : ''}
-<div class="tot"><b>Total: ${brl(budgetTotal(b))}</b></div>
-<p>Condições: ${b.parcelas}x de ${brl(budgetTotal(b) / b.parcelas)}${b.forma_pagamento ? ` · ${esc(b.forma_pagamento)}` : ''}</p>
-${b.observacoes ? `<p>${esc(b.observacoes)}</p>` : ''}<p><small>Valores sujeitos a reavaliação clínica. Validade do orçamento: 30 dias.</small></p>
-<script>onload=()=>print()</script>`)
-  w.document.close()
 }
